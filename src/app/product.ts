@@ -77,6 +77,58 @@ export class Product {
       hasLiveSession: true
     },
     {
+      id: 'kids-animal-bar',
+      name: 'Animal Kids Soap',
+      category: 'soaps',
+      img: 'assets/products/soaps/kids-animal.png',
+      tagline: 'A playful bath-time bar',
+      description: 'An animal-shaped soap that adds a little fun to everyday bath time.',
+      price: 70,
+      size: 'Kids soap bar',
+      ingredients: [],
+      icon: 'bar',
+      hasLiveSession: false
+    },
+    {
+      id: 'kids-house-bar',
+      name: 'House Kids Soap',
+      category: 'soaps',
+      img: 'assets/products/soaps/kids-house.png',
+      tagline: 'A playful bath-time bar',
+      description: 'A house-shaped soap that makes everyday washing a little more fun.',
+      price: 70,
+      size: 'Kids soap bar',
+      ingredients: [],
+      icon: 'bar',
+      hasLiveSession: false
+    },
+    {
+      id: 'kids-hut-bar',
+      name: 'Hut Kids Soap',
+      category: 'soaps',
+      img: 'assets/products/soaps/kids-hut.png',
+      tagline: 'A playful bath-time bar',
+      description: 'A hut-shaped soap to bring a cheerful touch to kids’ bath time.',
+      price: 70,
+      size: 'Kids soap bar',
+      ingredients: [],
+      icon: 'bar',
+      hasLiveSession: false
+    },
+      {
+      id: 'kids-muffin-bar',
+      name: 'Muffin Kids Soap',
+      category: 'soaps',
+      img: 'assets/products/soaps/kids-muffin.png',
+      tagline: 'A playful bath-time bar',
+      description: 'A muffin-shaped soap to bring a cheerful touch to kids’ bath time.',
+      price: 70,
+      size: 'Kids soap bar',
+      ingredients: [],
+      icon: 'bar',
+      hasLiveSession: false
+    },
+    {
       id: 'coffee-bar',
       name: 'Coffee Soap',
       category: 'soaps',
