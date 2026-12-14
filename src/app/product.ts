@@ -220,7 +220,7 @@ export class Product {
       tagline: 'Botanical all-rounder',
       description:
         'A layered herbal bar combining traditional powders with a creamy lather to cleanse, polish and refresh the skin.',
-      price: 180,
+      price: 120,
       size: '100 g bar',
       ingredients: ['Rose powder', 'Rose petals', 'Oats Powder', 'Milk'],
       icon: 'bar',

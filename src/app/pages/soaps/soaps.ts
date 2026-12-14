@@ -7,7 +7,7 @@ import { WhatsappHelper } from '../../whatsapp-helper';
 @Component({
   imports: [CommonModule],
   selector: 'app-soaps',
-  styleUrl: './soaps.sass',
+  styleUrl: './soaps.scss',
   templateUrl: './soaps.html',
 })
 export class Soaps {

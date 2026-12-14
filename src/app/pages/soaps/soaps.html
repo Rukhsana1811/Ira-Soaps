@@ -36,6 +36,7 @@
 							<strong class="soap-card__price">&#8377;{{ soap.price }}</strong>
 						</div>
 						<p class="soap-card__description">{{ soap.description }}</p>
+                        <small class="soap-card__ingredients">Ingredients: {{ soap.ingredients.join(', ') }}</small>
 						<a
 							class="soap-card__enquiry"
 							[href]="enquiryLink(soap)"
