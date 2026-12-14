@@ -13,8 +13,8 @@ export class WhatsappHelper {
     return `https://wa.me/${this.number}?text=${encodeURIComponent(message)}`;
   }
 
-  productEnquiryLink(productName: string): string {
-    return this.link(`Hi Ira Soaps! I'd like to know more about the "${productName}".`);
+  productEnquiryLink(productName: string, price: number): string {
+    return this.link(`Hi Ira Soaps! I'd like to enquire about "${productName}" priced at ₹${price}.`);
   }
 
   kitEnquiryLink(kitName: string): string {

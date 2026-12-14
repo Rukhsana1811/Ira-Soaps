@@ -1,0 +1,54 @@
+<main class="soaps-page">
+	<section class="soaps-intro">
+		<div class="container-ira soaps-intro__inner">
+			<div class="soaps-intro__copy">
+				<span class="eyebrow">The Ira soaps collection</span>
+				<h1>Good things, made <em>by hand.</em></h1>
+				<p>Small-batch bars made for everyday rituals, with thoughtful ingredients and a little joy in every wash.</p>
+			</div>
+			<div class="soaps-intro__note" aria-label="Collection details">
+				<span class="soaps-intro__count">{{ soaps.length }}</span>
+				<span>handmade bars<br />to find your favourite</span>
+			</div>
+		</div>
+	</section>
+
+	<section class="soaps-collection" aria-labelledby="soap-collection-title">
+		<div class="container-ira">
+			<div class="soaps-collection__heading">
+				<div>
+					<span class="eyebrow">Made in small batches</span>
+					<h2 id="soap-collection-title">Find your everyday bar</h2>
+				</div>
+				<span class="soaps-collection__count">{{ soaps.length }} soaps</span>
+			</div>
+
+			<div class="soaps-grid">
+				<article class="soap-card" *ngFor="let soap of soaps; let index = index" [style.--card-index]="index">
+					<div class="soap-card__image-wrap">
+						<img class="soap-card__image" [src]="soap.img" [alt]="soap.name" loading="lazy" />
+						<span class="soap-card__size">{{ soap.size }}</span>
+					</div>
+					<div class="soap-card__body">
+						<span class="soap-card__tagline">{{ soap.tagline }}</span>
+						<div class="soap-card__title-row">
+							<h3>{{ soap.name }}</h3>
+							<strong class="soap-card__price">&#8377;{{ soap.price }}</strong>
+						</div>
+						<p class="soap-card__description">{{ soap.description }}</p>
+						<a
+							class="soap-card__enquiry"
+							[href]="enquiryLink(soap)"
+							[attr.aria-label]="'Enquire about ' + soap.name + ' on WhatsApp'"
+							target="_blank"
+							rel="noopener noreferrer">
+							<i class="bi bi-whatsapp" aria-hidden="true"></i>
+							<span>Enquire on WhatsApp</span>
+							<i class="bi bi-arrow-up-right" aria-hidden="true"></i>
+						</a>
+					</div>
+				</article>
+			</div>
+		</div>
+	</section>
+</main>

@@ -48,5 +48,11 @@ export const routes: Routes = [{
     import('./pages/contact/contact').then((m) => m.Contact),
   title: 'Contact — Ira Soaps'
 },
+{
+  path: 'ira-soaps',
+  loadComponent: () =>
+    import('./pages/soaps/soaps').then((m) => m.Soaps),
+  title: 'Ira Soaps — Handmade, Chemical-Free Artisanal Soaps'
+},
 { path: '**', redirectTo: '' }
 ];

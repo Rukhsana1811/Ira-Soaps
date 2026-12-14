@@ -147,6 +147,34 @@ export class Product {
       hasLiveSession: true
     },
     {
+      id: 'triple-layered-herbal-bar',
+      name: 'Triple-Layered Herbal Soap',
+      category: 'soaps',
+      img: 'assets/products/soaps/triple-layered.jpeg',
+      tagline: 'Botanical all-rounder',
+      description:
+        'A layered herbal bar combining traditional powders with a creamy lather to cleanse, polish and refresh the skin.',
+      price: 180,
+      size: '100 g bar',
+      ingredients: ['Kaolin Clay', 'Charcoal powder', 'Manjishtha', 'Milk'],
+      icon: 'bar',
+      hasLiveSession: true
+    },
+    {
+      id: 'double-layered-bar',
+      name: 'Double-Layered Soap',
+      category: 'soaps',
+      img: 'assets/products/soaps/rose-oats.jpeg',
+      tagline: 'Botanical all-rounder',
+      description:
+        'A layered herbal bar combining traditional powders with a creamy lather to cleanse, polish and refresh the skin.',
+      price: 180,
+      size: '100 g bar',
+      ingredients: ['Rose powder', 'Rose petals', 'Oats Powder', 'Milk'],
+      icon: 'bar',
+      hasLiveSession: true
+    },
+    {
       id: 'lavender-bar',
       name: 'Lavender Soap',
       category: 'soaps',

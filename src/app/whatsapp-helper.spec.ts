@@ -16,4 +16,10 @@ describe('WhatsappHelper', () => {
   it('creates a kit enquiry link', () => {
     expect(service.kitEnquiryLink('Soap kit')).toContain(encodeURIComponent('Soap kit'));
   });
+
+  it('includes the product name and price in a product enquiry', () => {
+    const message = 'Hi Ira Soaps! I\'d like to enquire about "Honey Soap" priced at ₹120.';
+
+    expect(service.productEnquiryLink('Honey Soap', 120)).toContain(encodeURIComponent(message));
+  });
 });
