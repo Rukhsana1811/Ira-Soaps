@@ -36,6 +36,12 @@ export const routes: Routes = [{
     ),
   title: 'Live Making Sessions — Ira Soaps'
 },
+{
+  path: 'sessions',
+  loadComponent: () =>
+    import('./pages/sessions/sessions').then((m) => m.Sessions),
+  title: 'Book a Making Session — Ira Soaps'
+},
 
 {
   path: 'about',

@@ -1,15 +1,23 @@
 <main class="soaps-page">
-	<section class="soaps-intro">
+	<section class="soaps-intro" aria-labelledby="soaps-title">
+		<div class="soaps-intro__grain" aria-hidden="true"></div>
 		<div class="container-ira soaps-intro__inner">
 			<div class="soaps-intro__copy">
-				<span class="eyebrow">The Ira soaps collection</span>
-				<h1>Good things, made <em>by hand.</em></h1>
+				<span class="soaps-kicker"><span></span> The Ira soaps collection</span>
+				<h1 id="soaps-title">Good things, made<br /><em>by hand.</em></h1>
 				<p>Small-batch bars made for everyday rituals, with thoughtful ingredients and a little joy in every wash.</p>
+				<a class="soaps-intro__book" routerLink="/sessions">
+					<span>Explore our making sessions</span><i class="bi bi-arrow-up-right" aria-hidden="true"></i>
+				</a>
+				<div class="soaps-location"><i class="bi bi-geo-alt" aria-hidden="true"></i> Chandigarh <span></span> Online sessions available</div>
 			</div>
-			<div class="soaps-intro__note" aria-label="Collection details">
-				<span class="soaps-intro__count">{{ soaps.length }}</span>
-				<span>handmade bars<br />to find your favourite</span>
-			</div>
+			<figure class="soaps-intro__visual">
+				<img src="/assets/products/soaps/floating-flowers.jpeg" alt="Handmade translucent soaps with real flowers" fetchpriority="high" />
+				<figcaption><strong>{{ soaps.length }}</strong><span>handmade bars<br />to find your favourite</span></figcaption>
+			</figure>
+		</div>
+		<div class="soaps-intro__seal" aria-label="Made by hand, shared with care">
+			<span>MADE BY HAND</span><i class="bi bi-flower1" aria-hidden="true"></i><span>SHARED WITH CARE</span>
 		</div>
 	</section>
 

@@ -1,0 +1,122 @@
+<main class="sessions-page">
+	<section class="sessions-hero" aria-labelledby="sessions-title">
+		<div class="sessions-hero__grain" aria-hidden="true"></div>
+		<div class="sessions-hero__content">
+			<span class="sessions-kicker"><span></span> Learn by making</span>
+			<h1 id="sessions-title">Book your session<br /><em>with Ira by Rukhsana</em></h1>
+			<p>Small-batch making, shared with care. Based in Chandigarh, with online sessions available.</p>
+			<div class="sessions-location"><i class="bi bi-geo-alt"></i> Chandigarh <span></span> Online sessions available</div>
+			<a class="sessions-hero__shop" routerLink="/ira-soaps">
+				<span>Explore handmade soaps</span><i class="bi bi-arrow-up-right" aria-hidden="true"></i>
+			</a>
+		</div>
+		<div class="sessions-hero__seal" aria-label="Made by hand, shared with care">
+			<span>MADE BY HAND</span><i class="bi bi-flower1"></i><span>SHARED WITH CARE</span>
+		</div>
+	</section>
+
+	<section class="sessions-booking" aria-label="Session booking">
+		<div class="sessions-booking__intro">
+			<span class="sessions-step">01 / YOUR BOOKING</span>
+			<h2>{{ submitted ? 'You’re on your way.' : 'Make something lovely.' }}</h2>
+			<p *ngIf="!submitted">Choose what you’d like to make and how you’d like to learn.</p>
+		</div>
+
+		<div class="sessions-layout" *ngIf="!submitted; else confirmation">
+			<form class="session-form" (ngSubmit)="submitBooking()" #bookingForm="ngForm">
+				<div class="session-field">
+					<label for="session-choice">What would you like to make?</label>
+					<div class="session-select-wrap">
+						<select id="session-choice" name="session" [(ngModel)]="booking.session" required>
+							<option value="" disabled>Select a making session</option>
+							<option *ngFor="let option of sessionOptions" [value]="option">{{ option }}</option>
+						</select>
+						<i class="bi bi-chevron-down" aria-hidden="true"></i>
+					</div>
+				</div>
+
+				<fieldset class="session-types" [disabled]="!booking.session">
+					<legend>Choose your session style</legend>
+					<label class="session-type" [class.selected]="booking.sessionType === 'group'">
+						<input type="radio" name="sessionType" value="group" [(ngModel)]="booking.sessionType" />
+						<span class="session-type__mark"><i class="bi bi-people"></i></span>
+						<span class="session-type__copy"><strong>Group session</strong><small>Learn and create together</small></span>
+						<span class="session-type__price">₹{{ booking.session === 'Soap making' ? 600 : 500 }}</span>
+					</label>
+					<label class="session-type" [class.selected]="booking.sessionType === 'personal'">
+						<input type="radio" name="sessionType" value="personal" [(ngModel)]="booking.sessionType" />
+						<span class="session-type__mark"><i class="bi bi-person"></i></span>
+						<span class="session-type__copy"><strong>Personal session</strong><small>A one-to-one making experience</small></span>
+						<span class="session-type__price">₹{{ booking.session === 'Soap making' ? 1100 : 800 }}</span>
+					</label>
+				</fieldset>
+
+				<div class="session-form__rule"><span>YOUR DETAILS</span></div>
+				<div class="session-field">
+					<label for="session-name">Full name</label>
+					<input id="session-name" type="text" name="fullName" [(ngModel)]="booking.fullName" placeholder="Name for your booking" autocomplete="name" required />
+				</div>
+				<div class="session-field">
+					<label for="session-city">State or city</label>
+					<input id="session-city" type="text" name="cityState" [(ngModel)]="booking.cityState" placeholder="e.g. Chandigarh" autocomplete="address-level2" required />
+				</div>
+				<div class="session-field">
+					<label for="session-contact">Contact number</label>
+					<div class="session-phone">
+						<span>+91</span>
+						<input id="session-contact" type="tel" name="contactNumber" [(ngModel)]="booking.contactNumber" (ngModelChange)="validateContactNumber($event)" placeholder="10-digit mobile number" inputmode="numeric" maxlength="10" autocomplete="tel-national" pattern="[0-9]{10}" required />
+					</div>
+					<small class="session-field__hint">We’ll use this number to coordinate your session.</small>
+				</div>
+
+				<button class="session-submit" type="submit" [disabled]="bookingForm.invalid || booking.contactNumber.length !== 10">
+					<span>Book this session</span><i class="bi bi-arrow-up-right"></i>
+				</button>
+				<p class="session-form__note"><i class="bi bi-whatsapp"></i> Your booking details will open in WhatsApp.</p>
+			</form>
+
+			<aside class="session-summary" aria-live="polite">
+				<span class="session-summary__eyebrow">YOUR SESSION</span>
+				<div class="session-summary__art" aria-hidden="true"><i class="bi bi-flower2"></i><span></span></div>
+				<h3>{{ booking.session || 'A little making magic' }}</h3>
+				<p>{{ booking.session ? (booking.sessionType === 'group' ? 'Group session' : 'Personal session') : 'Your chosen craft will appear here.' }}</p>
+				<div class="session-summary__price">
+					<span>Session fee</span>
+					<strong>{{ booking.session ? '₹' + fee : '—' }}</strong>
+				</div>
+				<div class="session-summary__details">
+					<span><i class="bi bi-camera-video"></i> Online</span>
+					<span><i class="bi bi-geo-alt"></i> Chandigarh based</span>
+				</div>
+				<div class="session-summary__foot">A thoughtful little skill to take home.</div>
+			</aside>
+		</div>
+
+		<ng-template #confirmation>
+			<div class="session-confirmation" role="status" aria-live="polite">
+				<div class="session-confirmation__copy">
+					<span class="session-confirmation__check"><i class="bi bi-check2"></i></span>
+					<span class="sessions-step">BOOKING DETAILS READY</span>
+					<h3>Thanks, {{ booking.fullName }}.</h3>
+					<p *ngIf="!paymentConfirmed">Complete the ₹{{ paymentRequest?.amount }} payment first. After paying, confirm below to open WhatsApp with all your booking details.</p>
+					<p *ngIf="paymentConfirmed">Your booking details and payment reference are ready in WhatsApp. Press Send there to share them with Ira.</p>
+					<button *ngIf="!paymentConfirmed" type="button" class="session-submit" (click)="confirmPayment()">
+						<span>I've paid, continue to WhatsApp</span><i class="bi bi-whatsapp"></i>
+					</button>
+					<a *ngIf="paymentConfirmed && whatsappLink" class="session-submit session-submit--link" [href]="whatsappLink" target="_blank" rel="noopener noreferrer">
+						<span>Open WhatsApp booking</span><i class="bi bi-whatsapp"></i>
+					</a>
+					<button type="button" class="session-reset" (click)="bookAnotherSession()">Book another session <i class="bi bi-arrow-right"></i></button>
+				</div>
+				<div class="session-payment">
+					<span class="session-summary__eyebrow">SESSION PAYMENT</span>
+					<strong class="session-payment__amount">₹{{ paymentRequest?.amount }}</strong>
+					<img [src]="paymentRequest?.qrCodeUrl" alt="UPI payment QR code for the session fee" />
+					<p>Scan with any UPI app to pay <strong>rukhsanakhan1811-1&#64;oksbi</strong>.</p>
+					<a [href]="paymentRequest?.upiUri" class="session-payment__upi"><i class="bi bi-phone"></i> Open UPI app</a>
+					<small>After paying, confirm above to send your booking details through WhatsApp.</small>
+				</div>
+			</div>
+		</ng-template>
+	</section>
+</main>

@@ -1,11 +1,12 @@
 import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { Product } from '../../product';
 import { Products } from '../../products';
 import { WhatsappHelper } from '../../whatsapp-helper';
 
 @Component({
-  imports: [CommonModule],
+  imports: [CommonModule, RouterLink],
   selector: 'app-soaps',
   styleUrl: './soaps.scss',
   templateUrl: './soaps.html',
